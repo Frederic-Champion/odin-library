@@ -45,6 +45,7 @@ formulaire.addEventListener("submit", (e) => {
     form.has("lu"),
   );
   afficherBibliotheque(listeLivre, bibliotheque.livres);
+  listeLivre.lastElementChild?.classList.add("nouvelle-ligne")
   formulaire.reset();
   dialog.close();
 });

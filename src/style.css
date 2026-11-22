@@ -59,7 +59,9 @@ button {
   border: none;
   border-radius: 6px;
   padding: 0.5rem 1rem;
-  transition: background-color 150ms, color 150ms;
+  transition:
+    background-color 150ms,
+    color 150ms;
 }
 
 button:focus-visible {
@@ -68,7 +70,7 @@ button:focus-visible {
 }
 
 #btnAdd {
-  align-self: flex-start; 
+  align-self: flex-start;
   background-color: var(--couleur-accent);
   color: var(--couleur-texte-sur-accent);
 }
@@ -114,10 +116,17 @@ tbody tr:nth-child(even) {
 /* ===== 2. Boutons « supprimer » ===== */
 
 [data-action="supprimer"] {
-  padding: 0.25rem 0.75rem;
+  padding: 0.50rem 0.50rem;
   background-color: transparent;
   color: var(--couleur-danger);
   border: 1px solid var(--couleur-danger);
+}
+
+[data-action="supprimer"] svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  pointer-events: none;
 }
 
 [data-action="supprimer"]:hover {
@@ -213,4 +222,59 @@ dialog::backdrop {
   background-color: transparent;
   color: var(--couleur-texte-doux);
   border: 1px solid var(--couleur-bordure);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes apparitionModale {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+    to {
+      opacity: 1;
+      scale: none;
+    }
+  }
+  @keyframes apparitionBackdrop {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes apparitionLigne {
+    from {
+      translate: 0 10px;
+    }
+    to {
+      translate: 0;
+    }
+  }
+
+  dialog[open] {
+    animation: apparitionModale 300ms ease-out;
+  }
+  dialog[open]::backdrop {
+    animation: apparitionBackdrop 300ms ease-out;
+  }
+  .nouvelle-ligne {
+    animation: apparitionLigne 300ms ease-out;
+  }
+}
+
+.tableau-defilant {
+  overflow-x: auto;
+}
+
+@media (max-width: 40rem) {
+  body {
+    padding: 1rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+  }
+
 }

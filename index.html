@@ -13,18 +13,20 @@
 
     <main>
       <button id="btnAdd">Nouveau livre</button>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Titre</th>
-            <th scope="col">Auteur</th>
-            <th scope="col">Pages</th>
-            <th scope="col">Statut</th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody id="liste-livres"></tbody>
-      </table>
+      <div class="tableau-defilant" tabindex="0" role="region" aria-label="Liste des livres">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Titre</th>
+              <th scope="col">Auteur</th>
+              <th scope="col">Pages</th>
+              <th scope="col">Statut</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="liste-livres"></tbody>
+        </table>
+      </div>
     </main>
 
     <dialog id="dialog">
@@ -43,4 +45,4 @@
 
     <script type="module" src="/src/main.ts"></script>
   </body>
-  </html>
+</html>
